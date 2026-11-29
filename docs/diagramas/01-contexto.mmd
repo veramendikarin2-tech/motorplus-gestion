@@ -1,9 +1,0 @@
-%% MotorPlus Gestión — diseño propuesto; no acredita implementación.
-flowchart TB
-    R["Recepcionista"] -->|"Registra clientes, vehículos y órdenes; entrega"| S
-    M["Mecánico"] -->|"Consulta órdenes propias; informa avances"| S
-    A["Administrador"] -->|"Supervisa operación e historial"| S
-    S["MotorPlus Gestión<br/>Órdenes de servicio e historial"]
-    S -->|"Información centralizada para los tres roles"| V["Estado del trabajo · Historial · Observaciones"]
-    X["Fuera del MVP<br/>Pagos · Facturación · Inventario<br/>Portal de clientes · Notificaciones"]
-    S -.- X
