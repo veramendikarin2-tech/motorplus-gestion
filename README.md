@@ -1,6 +1,6 @@
 # MotorPlus Gestión
 
-Aplicación académica para gestionar clientes, vehículos, órdenes de servicio e historial de un taller mecánico. Implementa el MVP de [informe-final.docx](docs/informe-académico/informe-final.docx).
+Aplicación académica para gestionar clientes, vehículos, órdenes de servicio e historial de un taller mecánico. Implementa el MVP descrito en el informe técnico entregado (SOLUCIONES_T2.docx).
 
 ## Funciones
 
@@ -13,7 +13,7 @@ Aplicación académica para gestionar clientes, vehículos, órdenes de servicio
 - Listados paginados, filtros y búsqueda; tablero y vista de lista.
 - Una sola orden abierta por vehículo; kilometraje no decreciente; transacciones y control de versiones.
 
-No incluye pagos, facturación, inventario, notificaciones, recuperación automática de contraseña ni gestión de cuentas desde la interfaz. SOAP sigue sujeto a la indicación docente. No se ha publicado un servicio en Internet.
+No incluye pagos, facturación, inventario, notificaciones, recuperación automática de contraseña ni gestión de cuentas desde la interfaz. SOAP sigue sujeto a la indicación docente. Versión publicada: frontend en https://motorplus-gestion.netlify.app/login y API en https://motorplus-gestion.onrender.com (Render, plan gratuito: la primera solicitud tras un periodo de inactividad puede demorar).
 
 ## Tecnologías y estructura
 
@@ -24,8 +24,6 @@ backend/        API, entidades, servicios, migraciones y pruebas de integración
 frontend/       Angular y pruebas de navegador con Playwright
 compose.yaml    Entorno con MySQL, API y proxy/frontend Nginx
 scripts/        Utilidades de verificación
-docs/api/      Contrato OpenAPI y colección Postman
-docs/evidencias/ Capturas y registro de comprobaciones
 ```
 
 ## Arranque local de demostración
@@ -59,7 +57,7 @@ El perfil `demo` utiliza **H2 persistente en archivo**, en `backend/.data/` cuan
 | `mecanico01` a `mecanico04` | Mecánico |
 | `admin01` | Administrador |
 
-En el perfil `demo`, la contraseña inicial común es **`MotorPlus2026!`**. Puede sustituirse con `DEMO_PASSWORD` antes de crear la base. Los datos se precargan solo si no existen usuarios; cambiar la variable después no modifica las cuentas ya guardadas.
+En el perfil `demo`, la contraseña inicial común es **`MotorPlus2026!`**. Puede sustituirse con `DEMO_PASSWORD` antes de crear la base. En la versión publicada (Netlify y Render) las cuentas usan otra contraseña, indicada en el informe (sección 8.3). Los datos se precargan solo si no existen usuarios; cambiar la variable después no modifica las cuentas ya guardadas.
 
 Por diseño, recargar la página exige iniciar sesión otra vez. Cerrar sesión elimina el token del cliente; el token emitido vence a los 30 minutos y la API comprueba en cada petición que el usuario siga activo. En `demo`, si no se define `JWT_SECRET`, la clave se genera al arrancar y cambia tras cada reinicio.
 
@@ -78,7 +76,7 @@ docker compose up --build
 
 Abrir **http://localhost:8088**. Nginx sirve Angular y reenvía `/api` a Spring. La API y MySQL no publican puertos al host; MySQL queda en una red privada y los datos se conservan en un volumen.
 
-El arranque de contenedores y la validación con MySQL están pendientes de ejecución en este equipo, donde no se dispone de Docker. Para publicar en Internet se necesita un dominio, terminación HTTPS y un `FRONTEND_ORIGIN` acorde al origen externo; Compose solo ofrece acceso HTTP local. No usar las cuentas de demostración con datos reales.
+El arranque con Docker Compose no se verificó en este equipo, donde no se dispone de Docker. El entorno publicado usa MySQL en Railway (ver capítulo 8 del informe). Compose solo ofrece acceso HTTP local y, para otro despliegue, `FRONTEND_ORIGIN` debe coincidir con el origen externo. No usar las cuentas de demostración con datos reales.
 
 Para MySQL ya instalado, crear una base y un usuario de aplicación, y definir `DB_URL`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `FRONTEND_ORIGIN`, `SEED_ENABLED` y `DEMO_PASSWORD` en el entorno antes de iniciar el backend. Las variables de `.env` las carga Compose; Maven/Java no las importan automáticamente. Flyway aplica el esquema y Hibernate lo valida, sin `ddl-auto=update`.
 
@@ -111,19 +109,16 @@ npm run test:e2e
 
 Se puede definir `CHROMIUM_PATH` si ya se dispone de un ejecutable compatible, `BASE_URL` para cambiar la URL y `DEMO_PASSWORD` si se personalizó la contraseña. Las pruebas crean datos ficticios propios, recorren la atención y guardan capturas en `docs/evidencias/`. Algunos escenarios interceptan respuestas para verificar la recuperación de errores de la interfaz; están identificados como simulados en el registro de evidencias.
 
-La configuración de GitHub Actions ejecuta backend con MySQL 8.4 y compila Angular cuando se publique el repositorio. Su resultado no se considera verificado hasta ejecutarla.
+La configuración de GitHub Actions ejecuta backend con MySQL 8.4 y compila Angular. La última ejecución en `main` (commit a38f3b0) terminó correctamente (informe, Figura 23).
 
 ## API y documentación
 
-- [Contrato OpenAPI](docs/api/openapi.json); servido también en `/api/openapi.yaml` (JSON válido como YAML).
-- [Colección Postman](docs/api/MotorPlus.postman_collection.json): importar, introducir la contraseña en una variable local y ejecutar las carpetas en orden sobre datos ficticios.
-- [Diagramas editables](docs/diagramas/README.md).
-- [Pendientes de evidencia del informe](docs/pendientes-evidencias-informe.md).
-- [Estado de implementación y validación](docs/estado-implementacion.md).
+- Contrato OpenAPI: `backend/src/main/resources/static/api/openapi.yaml`; la API lo sirve en `/api/openapi.yaml`.
+- Pruebas con Postman (casos P01–P31): descritas y con sus capturas en el informe (secciones 5.4, 5.7 y 8.1).
 
 Los campos de ordenamiento están limitados por recurso y las páginas admiten de 1 a 100 registros. Una versión desactualizada o conflicto de negocio devuelve 409; un recurso ajeno o una acción no autorizada, 403. La API genera códigos a partir del identificador; puede haber huecos y no representan numeración fiscal.
 
-El DOCX integra las ocho capturas del primer prototipo y una síntesis de las verificaciones locales. Los registros completos se conservan en docs/evidencias/. La validación con MySQL, el despliegue HTTPS y las mediciones finales siguen pendientes.
+El informe integra las capturas del prototipo y del despliegue. Siguen pendientes las mediciones de rendimiento y de tiempos de atención, y la repetición completa de las pruebas funcionales sobre MySQL (limitaciones declaradas en el informe).
 
 ## Compatibilidad consultada
 
