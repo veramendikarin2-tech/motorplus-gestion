@@ -70,3 +70,7 @@ Las fuentes y las instrucciones de generación están en [diagramas/README.md](d
 ## Actualización después del desarrollo inicial
 
 El 24/11/2026 se implementó el MVP y se generaron pruebas y capturas locales. El estado comprobado, sus límites y los pendientes vigentes se describen en [estado-implementacion.md](estado-implementacion.md) y [evidencias/README.md](evidencias/README.md). Se conserva la lista anterior como referencia de lo que debe incorporarse y verificarse en el informe final; disponer de un archivo de evidencia no significa que ya esté insertado en el DOCX ni validado en MySQL o en Internet.
+
+### Incorporación de imágenes al DOCX
+
+El 24/11/2026 se insertaron las ocho capturas E01–E08 en el capítulo 6.5 de `informe-final.docx` (figuras 11–18). También se actualizaron el resumen de ejecución y las matrices de estado con los registros locales. La respuesta de error E08 conserva su identificación como simulada. Siguen pendientes las capturas específicas de Postman, la validación con MySQL/Compose, el despliegue HTTPS y las mediciones finales.

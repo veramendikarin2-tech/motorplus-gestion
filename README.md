@@ -123,7 +123,7 @@ La configuración de GitHub Actions ejecuta backend con MySQL 8.4 y compila Angu
 
 Los campos de ordenamiento están limitados por recurso y las páginas admiten de 1 a 100 registros. Una versión desactualizada o conflicto de negocio devuelve 409; un recurso ajeno o una acción no autorizada, 403. La API genera códigos a partir del identificador; puede haber huecos y no representan numeración fiscal.
 
-El DOCX conserva el estado de propuesta original. Las pruebas y capturas producidas durante el desarrollo se registran aparte hasta que se solicite actualizar el informe.
+El DOCX integra las ocho capturas del primer prototipo y una síntesis de las verificaciones locales. Los registros completos se conservan en docs/evidencias/. La validación con MySQL, el despliegue HTTPS y las mediciones finales siguen pendientes.
 
 ## Compatibilidad consultada
 

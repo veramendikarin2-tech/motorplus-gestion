@@ -41,4 +41,4 @@ Admite `API_URL` y `DEMO_PASSWORD` mediante variables de entorno. Utilizar solo 
 
 ## Uso en el informe
 
-Seleccionar las capturas pertinentes, insertarlas dentro del DOCX con leyendas y vincularlas a requisitos/casos. Los nombres E01–E08 de esta carpeta corresponden al registro de implementación y deben reconciliarse con las referencias previstas en el documento antes de la entrega. Mantener las evidencias simuladas claramente identificadas. Los pendientes de HTTPS, MySQL, mediciones y validación con usuarios se detallan en [estado-implementacion.md](../estado-implementacion.md).
+Las ocho capturas E01–E08 ya están incrustadas en el capítulo 6.5 de informe-final.docx como figuras 11–18, con leyendas, procedencia y relación con requisitos/casos. La figura 18 (E08) se identifica como una respuesta simulada del frontend. El diagrama de despliegue pasó a ser la figura 19. Conservar esta correspondencia al actualizar o añadir imágenes. Los pendientes de HTTPS, MySQL, mediciones y validación con usuarios se detallan en [estado-implementacion.md](../estado-implementacion.md).

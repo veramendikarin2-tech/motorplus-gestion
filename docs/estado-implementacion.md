@@ -2,7 +2,7 @@
 
 Fecha: 24 de noviembre de 2026.
 
-La aplicación implementa el MVP descrito en [informe-final.docx](informe-académico/informe-final.docx). Este registro distingue el código disponible, las verificaciones locales realizadas y los puntos que requieren otro entorno o validación académica. El DOCX no se modifica en esta etapa.
+La aplicación implementa el MVP descrito en [informe-final.docx](informe-académico/informe-final.docx). Este registro distingue el código disponible, las verificaciones locales realizadas y los puntos que requieren otro entorno o validación académica. Actualización documental posterior: el DOCX ya incorpora las ocho capturas locales y el resumen de resultados, conservando explícitos los pendientes de MySQL y HTTPS.
 
 ## Código disponible
 
@@ -76,7 +76,7 @@ Los escenarios de recuperación de errores de la interfaz utilizan respuestas in
 2. Seleccionar entorno, dominio y presupuesto; configurar HTTPS y verificar acceso externo, secretos, respaldo y restauración. No existe despliegue público acreditado.
 3. Completar las mediciones de rendimiento/usabilidad previstas y los controles finales de accesibilidad.
 4. Ejecutar y conservar resultados de la colección Postman si se requiere esa herramienta como evidencia específica.
-5. Incorporar capturas, resultados y enlaces al DOCX cuando se solicite actualizarlo. Revisar la correspondencia entre diagramas y código.
+5. Completar en el DOCX las evidencias específicas aún pendientes de Postman, MySQL y despliegue HTTPS, además de los enlaces públicos. Las ocho capturas locales y los resultados disponibles ya están incorporados; revisar su vigencia si cambia el código.
 6. Confirmar con el docente calendario y necesidad de SOAP. No se agrega un servicio SOAP sin resolver esa exigencia.
 
 Las instrucciones de ejecución y las cuentas de demostración están en [README.md](../README.md). El seguimiento original de evidencias se conserva en [pendientes-evidencias-informe.md](pendientes-evidencias-informe.md).
