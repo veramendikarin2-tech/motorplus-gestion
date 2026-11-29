@@ -1,0 +1,42 @@
+%% MotorPlus Gestión — diseño propuesto; no acredita implementación.
+erDiagram
+    direction TB
+    CLIENTE ||--o{ VEHICULO : posee
+    VEHICULO ||--o{ ORDEN_SERVICIO : tiene
+    USUARIO ||--o{ ORDEN_SERVICIO : mecanico_asignado
+    TIPO_SERVICIO ||--o{ ORDEN_SERVICIO : clasifica
+    ORDEN_SERVICIO ||--o{ OBSERVACION : contiene
+    USUARIO ||--o{ OBSERVACION : escribe
+    CLIENTE {
+        bigint id PK
+        string documento UK
+    }
+    VEHICULO {
+        bigint id PK
+        bigint cliente_id FK
+        string placa UK
+    }
+    USUARIO {
+        bigint id PK
+        string username UK
+        string rol
+    }
+    TIPO_SERVICIO {
+        bigint id PK
+        string nombre
+    }
+    ORDEN_SERVICIO {
+        bigint id PK
+        string codigo UK
+        bigint vehiculo_id FK
+        bigint mecanico_id FK
+        bigint tipo_servicio_id FK
+        string estado
+        int version
+    }
+    OBSERVACION {
+        bigint id PK
+        bigint orden_id FK
+        bigint usuario_id FK
+        datetime fecha
+    }

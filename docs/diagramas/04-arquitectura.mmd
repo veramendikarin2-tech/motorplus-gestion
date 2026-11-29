@@ -1,0 +1,12 @@
+%% MotorPlus Gestión — arquitectura propuesta.
+flowchart LR
+    UI["Angular<br/>Componentes y formularios<br/>Servicios HTTP y JWT"]
+    subgraph B["Spring Boot · Backend"]
+        direction TB
+        SEC["Spring Security<br/>Identidad y permisos"] --> C["Controladores REST<br/>DTO y validación"]
+        C --> S["Servicios de negocio<br/>Reglas y transacciones"]
+        S --> REP["Repositorios<br/>JPA / Hibernate"]
+    end
+    DB[("MySQL<br/>Integridad y persistencia")]
+    UI -->|"HTTPS / JSON"| B
+    B -->|"JDBC"| DB

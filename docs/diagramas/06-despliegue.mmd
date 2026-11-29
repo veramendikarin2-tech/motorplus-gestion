@@ -1,0 +1,19 @@
+%% MotorPlus Gestión — diseño propuesto; no acredita implementación.
+flowchart TB
+    U["Usuarios<br/>PC de recepción · Tabletas · PC del administrador"]
+    subgraph PUB["Acceso público · HTTPS"]
+        WEB["Servidor estático<br/>Frontend Angular"]
+        API["Servicio Java / Spring Boot<br/>API REST · Autenticación y autorización"]
+    end
+    subgraph PRIV["Red privada del entorno"]
+        DB[("MySQL<br/>Acceso exclusivo del backend")]
+        BK["Respaldo de base de datos<br/>Restauración por verificar"]
+    end
+    CFG["Configuración del entorno<br/>Secretos · Credenciales · Origen permitido"]
+    U -->|"HTTPS: descargar interfaz"| WEB
+    U -->|"Navegador: HTTPS / JSON / JWT"| API
+    API -->|"JDBC por red privada"| DB
+    DB -.->|"Respaldo programado propuesto"| BK
+    CFG -.-> API
+    NOTE["Proveedor, URL, certificados y costos<br/>pendientes de selección y validación"]
+    API -.- NOTE
