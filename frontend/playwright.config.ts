@@ -1,0 +1,21 @@
+import { defineConfig } from '@playwright/test';
+export default defineConfig({
+  testDir: './e2e',
+  fullyParallel: false,
+  workers: 1,
+  timeout: 45000,
+  expect: { timeout: 10000 },
+  use: {
+    baseURL: process.env['BASE_URL'] || 'http://127.0.0.1:4200',
+    headless: true,
+    viewport: { width: 1440, height: 1000 },
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
+    launchOptions: process.env['CHROMIUM_PATH']
+      ? {
+          executablePath: process.env['CHROMIUM_PATH'],
+          args: ['--no-sandbox', '--disable-dev-shm-usage'],
+        }
+      : {},
+  },
+});

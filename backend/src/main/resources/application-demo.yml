@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./.data/motorplus;MODE=MySQL;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: ""
+motorplus:
+  allowed-origin: ${FRONTEND_ORIGIN:http://localhost:4200,http://127.0.0.1:4200}
+  seed-enabled: true
+  demo-password: ${DEMO_PASSWORD:MotorPlus2026!}

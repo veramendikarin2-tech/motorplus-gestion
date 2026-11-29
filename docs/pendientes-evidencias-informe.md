@@ -66,3 +66,7 @@ Se propone guardar estos soportes en `docs/evidencias/` cuando se generen. Antes
 - [ ] Revisar numeración, referencias y legibilidad después de incorporar nuevas capturas.
 
 Las fuentes y las instrucciones de generación están en [diagramas/README.md](diagramas/README.md). Como ampliaciones opcionales, podrían añadirse un wireframe de detalle de orden o un diagrama de actividad si aclaran aspectos que aún no estén explicados; no sustituyen las evidencias de ejecución anteriores.
+
+## Actualización después del desarrollo inicial
+
+El 24/11/2026 se implementó el MVP y se generaron pruebas y capturas locales. El estado comprobado, sus límites y los pendientes vigentes se describen en [estado-implementacion.md](estado-implementacion.md) y [evidencias/README.md](evidencias/README.md). Se conserva la lista anterior como referencia de lo que debe incorporarse y verificarse en el informe final; disponer de un archivo de evidencia no significa que ya esté insertado en el DOCX ni validado en MySQL o en Internet.

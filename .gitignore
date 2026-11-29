@@ -1,0 +1,20 @@
+# Dependencias y compilación
+node_modules/
+frontend/.angular/
+frontend/dist/
+backend/target/
+backend/.mvn/wrapper/apache-maven-*/
+# Configuración y datos locales
+.env
+.env.*
+!.env.example
+*.log
+*.pid
+.data/
+.tools/
+.cache/
+# Resultados temporales de navegador
+frontend/test-results/
+frontend/playwright-report/
+.DS_Store
+.~lock.*#

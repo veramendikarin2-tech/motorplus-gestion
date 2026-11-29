@@ -1,0 +1,31 @@
+{
+  "fecha": "2026-11-24",
+  "compilacionProduccion": "aprobada",
+  "angular": "21.2.26",
+  "node": "22.22.1",
+  "playwright": "1.58.2",
+  "baseUrl": "http://127.0.0.1:4200",
+  "api": "http://127.0.0.1:8080/api",
+  "baseDeDatos": "H2 persistente, perfil demo",
+  "tests": 3,
+  "aprobados": 3,
+  "fallidos": 0,
+  "duracionSegundos": 10.7,
+  "casos": [
+    {
+      "nombre": "Cliente → vehículo → orden → mecánico → observación → entrega → historial",
+      "datosRealesDeApi": true,
+      "simulaRespuestas": false
+    },
+    {
+      "nombre": "Administrador, búsqueda sin resultados, menú móvil 360 px y recarga sin sesión",
+      "datosRealesDeApi": true,
+      "simulaRespuestas": false
+    },
+    {
+      "nombre": "Conservar formulario ante 409 y volver a login ante 401",
+      "simulaRespuestas": true,
+      "detalle": "Respuestas interceptadas por Playwright; no evidencia de fallo real del backend."
+    }
+  ]
+}

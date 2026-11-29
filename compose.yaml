@@ -1,0 +1,46 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: motorplus
+      MYSQL_USER: motorplus
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Configure DB_PASSWORD en .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Configure MYSQL_ROOT_PASSWORD en .env}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks: [datos]
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'MYSQL_PWD=$$MYSQL_PASSWORD mysqladmin ping -h localhost -u motorplus --silent',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/motorplus?connectionTimeZone=UTC
+      DB_USER: motorplus
+      DB_PASSWORD: ${DB_PASSWORD:?Configure DB_PASSWORD en .env}
+      JWT_SECRET: ${JWT_SECRET:?Configure JWT_SECRET en .env}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:8088}
+      SEED_ENABLED: ${SEED_ENABLED:-false}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks: [datos, web]
+  frontend:
+    build: ./frontend
+    ports:
+      - '127.0.0.1:${FRONTEND_PORT:-8088}:8080'
+    depends_on: [backend]
+    networks: [web]
+volumes:
+  mysql-data:
+networks:
+  datos:
+    internal: true
+  web:
